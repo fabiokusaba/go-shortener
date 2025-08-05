@@ -18,3 +18,11 @@ func CreateShortUrl(originalUrl string) (models.Url, error) {
 
 	return url, result.Error
 }
+
+func GetOriginalUrl(shortCode string) (models.Url, error) {
+	var url models.Url
+
+	result := config.DB.Where("shortened_url = ?", shortCode).First(&url)
+
+	return url, result.Error
+}
