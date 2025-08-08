@@ -30,3 +30,15 @@ func ShortenUrl(c *gin.Context) {
 		"short":    shortened.ShortenedUrl,
 	})
 }
+
+func RedirectToOriginal(c *gin.Context) {
+	short := c.Param("short")
+
+	url, err := services.GetOriginalUrl(short)
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Short URL is not found"})
+		return
+	}
+
+	c.Redirect(http.StatusMovedPermanently, url.OriginalUrl)
+}
